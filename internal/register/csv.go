@@ -38,8 +38,8 @@ func WriteCSV(w io.Writer, stays []*StayState) error {
 			s.DepartedAt,
 			s.Status,
 			s.Report.Code,
-			filingCell(s.Arrival),
-			filingCell(s.Departure),
+			filingCell(s.Arrival, s.Report.Code),
+			filingCell(s.Departure, s.Report.Code),
 			yesIf(s.Corrected),
 		})
 	}
@@ -47,8 +47,15 @@ func WriteCSV(w io.Writer, stays []*StayState) error {
 	return cw.Error()
 }
 
-func filingCell(f Filing) string {
+func filingCell(f Filing, reportCode string) string {
 	if !f.Required {
+		// A guest whose citizenship is not stated is NOT a guest for whom Form III
+		// is "not required" — their reportability is undetermined. Printing the
+		// reassuring "not required" in the inspector-facing register would be the
+		// false-negative class this tool exists to prevent, so say it plainly.
+		if reportCode == RUnknown {
+			return "undetermined — citizenship not stated"
+		}
 		return "not required"
 	}
 	if f.Filed {
