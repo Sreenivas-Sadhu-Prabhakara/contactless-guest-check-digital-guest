@@ -1,0 +1,64 @@
+/* Tool-specific styles. The shared system is in style.css; this adds the guest
+   cards, status badges and the signature pad. No inline styles are ever built
+   through innerHTML — a strict CSP would silently drop them — so everything that
+   needs sizing or colour is a class here. */
+
+.panel { margin-top: 18px; }
+
+.statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 4px 0 16px; }
+.stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.stat .n { font-size: 1.7rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.stat .l { font-size: .8rem; color: var(--ink-3); }
+.stat.flag .n { color: var(--bad); }
+
+/* guest cards: stack cleanly on a phone, no table to scroll */
+.guests { display: grid; gap: 12px; }
+.guestcard { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line-2); border-radius: var(--radius); padding: 14px 16px; }
+.guestcard.need { border-left-color: var(--bad); }
+.guestcard.reportable { border-left-color: var(--tool); }
+.guestcard h3 { margin: 0 0 2px; font-size: 1.02rem; }
+.guestcard .sub { font-size: .82rem; color: var(--ink-3); margin: 0 0 10px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; font-size: .88rem; margin: 0; }
+.kv dt { color: var(--ink-3); }
+.kv dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.badge { font-family: var(--mono); font-size: .7rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.badge.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
+.badge.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); font-weight: 700; }
+.badge.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.badge.tool { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 35%, var(--line)); }
+
+.rowbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.rowbtns .btn { padding: 7px 12px; font-size: .82rem; }
+
+.alert { border: 1px solid color-mix(in srgb, var(--bad) 40%, var(--line)); border-left: 4px solid var(--bad); background: color-mix(in srgb, var(--bad) 7%, var(--surface)); border-radius: var(--radius); padding: 12px 14px; margin: 10px 0; font-size: .9rem; }
+.alert.warn { border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 7%, var(--surface)); }
+.alert .who { font-weight: 700; }
+
+.muted { color: var(--ink-3); font-size: .85rem; }
+.empty { color: var(--ink-3); font-size: .9rem; padding: 16px 0; }
+
+.sigpad { border: 1px dashed var(--line-2); border-radius: var(--radius); background: var(--surface); touch-action: none; width: 100%; max-width: 420px; height: 160px; display: block; }
+.sigwrap { margin: 6px 0; }
+.sigshot { max-width: 320px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+
+.qrbox { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; margin: 12px 0; }
+.qrbox img { width: 180px; height: 180px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 6px; }
+.qrbox .qrinfo { flex: 1; min-width: 220px; }
+
+.datasheet { font-family: var(--mono); font-size: .82rem; white-space: pre-wrap; }
+
+.searchbar { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 620px) { .searchbar.three { grid-template-columns: 2fr 1fr 1fr; align-items: end; } }
+
+.toggles { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.toggles label { font-size: .9rem; color: var(--ink-2); display: flex; gap: 8px; align-items: center; }
+
+.radiogroup { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+.radiogroup label { display: flex; gap: 6px; align-items: center; font-weight: 400; color: var(--ink); }
+
+@media print {
+  .tabs, .searchbar, .rowbtns, .btnrow, .qrbox, nav { display: none !important; }
+  .panel[hidden] { display: none; }
+}

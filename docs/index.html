@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Contactless Guest Check-In &amp; Digital Guest Register · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for small Indian hotels, lodges and homestays: a QR self-check-in and a searchable, tamper-evident guest register that flags foreign and OCI-cardholder guests whose arrival and departure must be reported on Form III within 24 hours under the Immigration and Foreigners Rules, 2025.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Guest Register <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Small hotels, lodges, guesthouses &amp; homestays · India</p>
+    <h1>Contactless guest check-in and a searchable, tamper-evident guest register</h1>
+    <p class="lede">A paper guest register is illegible, unsearchable and a liability the day an inspector asks for one date's entries or a named guest. This keeps the same register digitally: a guest fills their own card from a QR link, the desk verifies it, and the register answers an inspector in seconds — while flagging the foreign and OCI-cardholder guests whose stay must be reported to the government on Form III within 24 hours.</p>
+    <div class="who">
+      <span class="pill">5–40 rooms</span>
+      <span class="pill reg">Immigration and Foreigners Rules, 2025 · Form III</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>Contactless check-in.</strong> A guest scans a QR at the desk (or on a tablet) and fills their own registration card — name, address, nationality, identity document, purpose, vehicle, stay dates — and signs on screen. The card lands in a desk inbox. Nothing a guest typed is in the register until the desk has checked it against the ID and committed it. The QR is a link to the hotel's own machine, so it works for a desk tablet or for phones on the same local network; it is not a cloud service.</p>
+
+    <p><strong>A tamper-evident register.</strong> The register is append-only: entries are never edited or deleted. A mistake is put right by a new entry that supersedes the old one and says why, and the old entry stays. Every entry is chained to the one before it with a SHA-256 hash, so a single byte changed in the saved file is found by the built-in check, which names the entry where the chain breaks. The tool keeps the signed record electronically, which the Rules require for at least a year.</p>
+
+    <p><strong>It answers the inspector's two questions.</strong> <em>Who was here on a day?</em> returns everyone present that day — including a guest who checked in a week earlier and has not left, which a search on the check-in date alone would miss. <em>Where is a named guest?</em> matches loosely, ignoring case, spaces and punctuation, so "A. Rao" finds "Asha Rao". Any date range exports to a CSV you can open in a spreadsheet or print.</p>
+
+    <p><strong>It runs the Form III clock.</strong> For every foreign national — and every OCI cardholder, who the 2025 Rules bring in — it works out the deadline to report the arrival (24 hours from the moment of arrival, not from when you typed the entry) and, once they leave, the deadline to report the departure. It prepares the details to transcribe. It cannot file Form III and never pretends to: you file on the government portal, then record the reference the portal returns, and only then does the register show that report as filed.</p>
+
+    <h2>Who it's for</h2>
+    <p>Small lodging businesses in India — hotels, lodges, guesthouses, homestays and paying-guest accommodation of roughly 5 to 40 rooms — that must keep a police-inspectable guest register and that take foreign guests from time to time. The operators without a compliance desk, where the person at reception is also the person who would face the penalty for a missed Form III.</p>
+
+    <h2>The rules it implements</h2>
+    <table class="breakdown">
+      <thead><tr><th>What</th><th>Value the tool uses</th><th>Source (checked 22 Dec 2026)</th></tr></thead>
+      <tbody>
+        <tr><td>Report a foreigner's arrival</td><td>within 24 hours, on Form III</td><td>Immigration and Foreigners Rules, 2025, rule 17 &amp; Form III</td></tr>
+        <tr><td>Report the departure</td><td>within 24 hours</td><td>Immigration and Foreigners Rules, 2025</td></tr>
+        <tr><td>OCI cardholders</td><td>reportable too</td><td>Immigration and Foreigners Rules, 2025</td></tr>
+        <tr><td>Keep the signed record</td><td>at least 1 year, electronically</td><td>Immigration and Foreigners Rules, 2025</td></tr>
+        <tr><td>Penalty (shown, not calculated)</td><td>up to Rs 3,00,000, or up to 3 years, or both</td><td>law-firm note — confirm against the statute</td></tr>
+      </tbody>
+    </table>
+    <p>These replaced the old regime. <strong>Form C no longer exists</strong> — since 1 September 2025 it is Form III, filed online, and the Registration of Foreigners Act and its Rules were replaced by the Immigration and Foreigners Act, 2025 and the Immigration and Foreigners Rules, 2025. Each of the figures above is also a setting you can change inside the tool, so the day a number changes you are not stuck with a wrong one. Whether the old Sarais Act, 1867 register format still governs was not settled when this was written, and the prescribed columns differ by state — so the register layout this tool prints is <strong>its own working layout</strong>, not a reproduction of any prescribed form. Check it against the format your local police require.</p>
+
+    <h2>A worked example</h2>
+    <p><em>These numbers are made up, to show the shape. The tool starts empty — do not copy them.</em></p>
+    <p>A guest from Germany arrives on 29 December 2026 at 9:00 a.m. and fills the card at the desk. The tool marks her reportable and sets the Form III arrival deadline to <strong>30 December 2026, 9:00 a.m.</strong> — 24 hours from arrival, not from when the clerk saved the record three hours later. The clerk files Form III on the portal, gets reference <code>FRRO/MYS/2026/12345</code>, and records it; the register now shows the arrival report filed. She leaves on 2 January; the departure clock starts then, and the same card tracks it.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0"># build it once, then run the binary anywhere
+go build -o contactless-guest-check-digital-guest .
+./contactless-guest-check-digital-guest
+
+# or run straight from source
+go run .
+
+# choose a different port or data file
+./contactless-guest-check-digital-guest -addr 127.0.0.1:20736 -data ~/guest-register.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code> at the desk. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code> to a network address — which you would do only if you want guest phones on the hotel Wi-Fi to reach the self-check-in page.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts. It holds the register, the on-screen signatures and the unverified drafts. It has guests' names, addresses and identity numbers, so it is written readable by its owner only, and written atomically — to a temporary file, then renamed — so an interrupted write cannot corrupt what you had. An empty or damaged file is refused on open, never opened as a blank register. Back it up by copying that one file; only the person who can read that file can read the register.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no telemetry, no analytics, no update check, no third-party script or font, and no connection to any government portal. Form III is filed by you on the portal; this tool only prepares the details and records what you filed.</p>
+
+    <h2>Scope and accuracy — what it does NOT do</h2>
+    <div class="note">
+      <p>It does <strong>not</strong> file Form III, or submit anything to any government system. It prepares the details and tracks what you recorded as filed. For the filing itself, use the government portal and the companion <a href="https://sreenivas-sadhu-prabhakara.github.io/c-form-auto-filer-foreign-guests/">C-Form / Form III auto-filer for foreign guests</a>.</p>
+      <p>It does <strong>not</strong> decide anyone's immigration status, and it is not legal advice. A "reportable" flag is a prompt, resting on the rule it cites; it never claims to make you compliant. A blank citizenship answer is flagged as a question still open — never treated as "no Form III needed".</p>
+      <p>Its printed register columns are <strong>this tool's own layout</strong>, not a prescribed police form. Confirm the format your local police require. The penalty figure is shown from a law-firm note for context and is not calculated against; confirm it against the current statute.</p>
+      <p>The self-check-in link reaches only devices that can reach this machine on the network. Separate devices with no path to it — a guest's phone on mobile data — cannot use it, and nothing here syncs between machines.</p>
+    </div>
+
+    <p class="muted">Part of <strong>Open MSME</strong> — free, open-source tools for micro and small businesses in India and the Philippines. MIT licensed.</p>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

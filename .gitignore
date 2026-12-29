@@ -1,0 +1,18 @@
+# the built binary
+/contactless-guest-check-digital-guest
+/contactless-guest-check-digital-guest.exe
+
+# the register — guests' names, addresses and identity numbers; never commit it
+*-data.json
+*-data.json.tmp-*
+guest-register.csv
+
+# work area and temp
+/.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

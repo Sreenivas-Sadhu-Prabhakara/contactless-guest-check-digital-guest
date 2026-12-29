@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Guest self check-in · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Guest self check-in <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Welcome — please fill in your registration card</h1>
+    <p class="lede">Your details stay on the front-desk machine. The desk will check your card against your ID when you arrive. Nothing is sent to any outside service.</p>
+  </section>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <section class="card" id="form-card">
+    <form id="kiosk-form" autocomplete="off">
+      <div id="kiosk-fields"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Send my card to the desk</button>
+      </div>
+      <p class="note">Sending this does not check you in by itself — the desk reviews every card against your identity document and confirms it. If you are a foreign national or an OCI cardholder, Indian rules require the hotel to report your stay to the government; answering the citizenship question honestly helps them do that on time.</p>
+    </form>
+  </section>
+
+  <section class="card" id="done-card" hidden>
+    <h2>Thank you — your card is with the desk</h2>
+    <p>Please see the front desk to complete your check-in. You can close this page.</p>
+    <div class="btnrow"><button class="btn ghost" type="button" id="again">Fill another card</button></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Your details stay on the hotel's machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/guestform.js"></script>
+<script src="assets/kiosk.js"></script>
+</body>
+</html>

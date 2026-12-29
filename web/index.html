@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Contactless Guest Check-In &amp; Digital Guest Register · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Guest Register <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Small hotels, lodges, guesthouses &amp; homestays · India</p>
+    <h1>Contactless guest check-in and a searchable, tamper-evident guest register</h1>
+    <p class="lede">A guest fills their registration card from a QR link; the desk checks it and commits it. The register answers the two questions an inspector asks — who was here on a day, and where is a named guest — and it flags foreign and OCI-cardholder guests whose arrival and departure must be reported to the government on Form III within 24 hours.</p>
+    <div class="who">
+      <span class="pill">5–40 rooms</span>
+      <span class="pill reg">Immigration and Foreigners Rules, 2025 · Form III</span>
+      <span class="pill">Runs on your machine, nothing sent anywhere</span>
+    </div>
+  </section>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+  <div id="chain-alert"></div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="today" aria-pressed="true">Today</button>
+    <button type="button" data-tab="register" aria-pressed="false">Guest register</button>
+    <button type="button" data-tab="checkin" aria-pressed="false">New check-in</button>
+    <button type="button" data-tab="verify" aria-pressed="false">Arrivals to verify</button>
+    <button type="button" data-tab="formiii" aria-pressed="false">Form III</button>
+    <button type="button" data-tab="inspect" aria-pressed="false">Inspection search</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Register &amp; settings</button>
+  </nav>
+
+  <!-- ───────── today ───────── -->
+  <section class="card panel" id="panel-today">
+    <h2>Today</h2>
+    <div class="statgrid" id="today-stats"></div>
+    <h3 class="sub">Needs attention</h3>
+    <div id="today-alerts"></div>
+    <p class="note">This answers only from what has been recorded. A guest not entered cannot appear here, and a date typed wrongly stays wrong. A "reportable" flag means a Form III is due on the government portal — it does not file anything; this tool makes no outbound connection at all.</p>
+  </section>
+
+  <!-- ───────── register ───────── -->
+  <section class="card panel" id="panel-register" hidden>
+    <h2>Guest register</h2>
+    <div class="field">
+      <label for="reg-filter">Show</label>
+      <select id="reg-filter">
+        <option value="all">Everyone on the register</option>
+        <option value="staying">Currently staying</option>
+        <option value="reportable">Reportable (Form III)</option>
+        <option value="need">Form III not yet filed</option>
+      </select>
+    </div>
+    <div class="guests" id="register-list"></div>
+    <p class="empty" id="register-empty" hidden>Nothing on the register yet. Start a check-in under <strong>New check-in</strong>, or hand the guest the QR link.</p>
+  </section>
+
+  <!-- ───────── new check-in (desk) ───────── -->
+  <section class="card panel" id="panel-checkin" hidden>
+    <h2>New check-in at the desk</h2>
+    <form id="checkin-form" autocomplete="off">
+      <div id="checkin-fields"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Record this guest</button>
+        <button class="btn ghost" type="reset">Clear</button>
+      </div>
+      <p class="note">Recording a guest writes a new line to the register and can never be edited or deleted — a mistake is put right by a correction, which is a new line that supersedes the old one and says why. Record the arrival <em>time</em> accurately: the 24-hour Form III clock runs from it.</p>
+    </form>
+  </section>
+
+  <!-- ───────── verify (drafts inbox) ───────── -->
+  <section class="card panel" id="panel-verify" hidden>
+    <h2>Arrivals to verify</h2>
+    <p class="hint">Cards a guest filled in from the QR link. None of these is in the register yet — check each against the guest's ID, correct anything wrong, and commit it. Only then is it a register entry.</p>
+    <div class="qrbox">
+      <img id="verify-qr" alt="QR code for the self check-in link" src="">
+      <div class="qrinfo">
+        <p class="muted">Guests scan this to fill their own card. It is a link to <strong>this machine</strong> — it works for a tablet at the desk, or for phones on the same local network only if you have started the tool on a network address. It is not a cloud page; a phone on mobile data cannot reach it.</p>
+        <pre tabindex="0" id="verify-url"></pre>
+      </div>
+    </div>
+    <div id="verify-list"></div>
+    <p class="empty" id="verify-empty" hidden>No self-filled cards waiting.</p>
+  </section>
+
+  <!-- ───────── form III ───────── -->
+  <section class="card panel" id="panel-formiii" hidden>
+    <h2>Form III: foreign &amp; OCI guests</h2>
+    <div class="note" id="formiii-law"></div>
+    <p class="hint">For each reportable guest, this prepares the details to transcribe. <strong>This tool cannot file Form III</strong> — it makes no connection to any portal. File it on the government portal, then record the reference the portal returns; only then does the register show it as filed.</p>
+    <div id="formiii-list"></div>
+    <p class="empty" id="formiii-empty" hidden>No reportable guests on the register.</p>
+  </section>
+
+  <!-- ───────── inspection ───────── -->
+  <section class="card panel" id="panel-inspect" hidden>
+    <h2>Inspection search</h2>
+    <p class="hint">A guest who checked in earlier and is still here is present <em>today</em> — so a day search returns everyone present on that day, not only those who arrived on it.</p>
+    <div class="searchbar three">
+      <div class="field">
+        <label for="s-name">Name or ID number</label>
+        <div class="inp"><input type="text" id="s-name" placeholder="part of a name or an ID"></div>
+      </div>
+      <div class="field">
+        <label for="s-date">Present on a day</label>
+        <div class="inp"><input type="date" id="s-date"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="s-run">Search</button>
+      </div>
+    </div>
+    <div class="searchbar three">
+      <div class="field">
+        <label for="s-from">Range from</label>
+        <div class="inp"><input type="date" id="s-from"></div>
+      </div>
+      <div class="field">
+        <label for="s-to">to</label>
+        <div class="inp"><input type="date" id="s-to"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="s-range">Search range</button>
+      </div>
+    </div>
+    <div class="btnrow">
+      <a class="btn ghost" id="export-link" href="api/register.csv" download="guest-register.csv">Download the register (CSV)</a>
+      <button class="btn ghost" type="button" id="print-btn">Print the results</button>
+    </div>
+    <p class="muted" id="search-label"></p>
+    <div class="guests" id="search-list"></div>
+    <p class="note">The columns this prints and exports are <strong>this tool's own working layout</strong>, not a reproduction of any state's prescribed police register form. Check them against the format your local police require before you rely on a printout for an inspection.</p>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Register &amp; settings</h2>
+
+    <h3 class="sub">Your establishment</h3>
+    <form id="settings-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="set-hotel">Name</label>
+          <div class="inp"><input type="text" id="set-hotel" placeholder="Hotel / lodge / homestay name"></div>
+        </div>
+        <div class="field">
+          <label for="set-place">Town / district</label>
+          <div class="inp"><input type="text" id="set-place"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="set-address">Address</label>
+        <div class="inp"><input type="text" id="set-address"></div>
+      </div>
+      <div class="field">
+        <label for="set-licence">Lodging licence number <span class="hint">if your state issues one; optional</span></label>
+        <div class="inp"><input type="text" id="set-licence"></div>
+      </div>
+
+      <h3 class="sub">Reporting windows &amp; record keeping <span class="badge tool">from the Rules, 2025</span></h3>
+      <p class="hint" id="windows-src"></p>
+      <div class="row3">
+        <div class="field">
+          <label for="set-arrival">Arrival report, hours</label>
+          <div class="inp has-suf"><input type="number" id="set-arrival" min="1" max="720" step="1"><span class="suf">hrs</span></div>
+        </div>
+        <div class="field">
+          <label for="set-departure">Departure report, hours</label>
+          <div class="inp has-suf"><input type="number" id="set-departure" min="1" max="720" step="1"><span class="suf">hrs</span></div>
+        </div>
+        <div class="field">
+          <label for="set-retention">Keep records, days</label>
+          <div class="inp has-suf"><input type="number" id="set-retention" min="1" max="36500" step="1"><span class="suf">days</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="set-format">Your note on the local register format <span class="hint">what columns your police expect</span></label>
+        <div class="inp"><input type="text" id="set-format" placeholder="check against the format your police require"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save settings</button>
+      </div>
+      <p class="note">Changing a window here applies to guests you record from now on. Guests already recorded keep the window they were recorded under, so a change here can never move a deadline that already passed.</p>
+    </form>
+
+    <h3 class="sub">Is the register intact?</h3>
+    <p class="hint">Every entry is chained to the one before it with a SHA-256 hash. This re-reads the saved file and checks the whole chain, naming the first entry that does not hold.</p>
+    <div class="btnrow"><button class="btn ghost" type="button" id="verify-btn">Check the register now</button></div>
+    <div id="verify-result"></div>
+
+    <h3 class="sub">The separate Form III filer</h3>
+    <p class="hint">This tool prepares the details and tracks what you filed; it does not file. For the filing itself, use the companion tool and the government portal. The address is plain text to copy — this tool makes no outbound request.</p>
+    <pre tabindex="0">C-Form / Form III auto-filer for foreign guests (Open MSME)
+  https://sreenivas-sadhu-prabhakara.github.io/c-form-auto-filer-foreign-guests/</pre>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">One JSON file, holding the register, the signature images and the unverified drafts. It has names, addresses and identity numbers, so it is written readable by its owner only. Back it up by copying this file.</p>
+    <pre tabindex="0" id="data-file-full"></pre>
+
+    <h3 class="sub">The register, entry by entry</h3>
+    <p class="hint">Every line, in the order it was written, newest last. Corrections appear as their own lines.</p>
+    <div class="tablewrap" tabindex="0"><div id="entries-list" class="datasheet"></div></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your register stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/guestform.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
