@@ -217,6 +217,23 @@ func TestFindFoldsNameAndId(t *testing.T) {
 	}
 }
 
+// TestFilingForNotReportableGuestWarns: recording a Form III for an Indian
+// citizen is allowed but flagged, so it is not done by mistake.
+func TestFilingForNotReportableGuestWarns(t *testing.T) {
+	now := baseNow()
+	entries := mustApp(t, nil, Entry{Kind: KindStay, Stay: ptrStay(sampleStay())}, now) // Indian citizen
+	entries = mustApp(t, entries, Entry{Kind: KindFormIII, FormIII: &FormIII{Stay: 1, Phase: "arrival", Reference: "X1"}}, now)
+	warned := false
+	for _, p := range Replay(entries, now).Problems {
+		if p.Seq == 2 && p.Severity == SevWarn {
+			warned = true
+		}
+	}
+	if !warned {
+		t.Fatal("a Form III filed for a non-reportable guest was not flagged")
+	}
+}
+
 // TestDoubleDepartureRefused: a guest cannot depart twice.
 func TestDoubleDepartureRefused(t *testing.T) {
 	now := baseNow()

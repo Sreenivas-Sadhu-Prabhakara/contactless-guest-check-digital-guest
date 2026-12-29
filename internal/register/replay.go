@@ -224,7 +224,8 @@ func (st *State) applyFormIII(seq int, e Entry) {
 	target.Reference = strings.TrimSpace(f.Reference)
 	target.FiledAt = f.FiledAt
 	target.FilingSeq = seq
-	if st.byID[f.Stay].Report.Code == RNotReportable {
+	// s.Report is filled in a later pass, so decide reportability here directly.
+	if Reportable(s.Stay.IndianCitizen, s.Stay.OCICardholder).Code == RNotReportable {
 		st.add(seq, SevWarn, "Form III record #%d is for guest #%d (%s), recorded as not reportable — check this is right", seq, f.Stay, s.Stay.Name)
 	}
 }
