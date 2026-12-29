@@ -37,6 +37,10 @@
 .alert .who { font-weight: 700; }
 
 .muted { color: var(--ink-3); font-size: .85rem; }
+
+/* Source citations carry long URLs with no spaces; let every prose block wrap
+   them instead of pushing the page sideways on a phone. */
+.note, .muted, .hint, .alert, .datasheet, .stat .l { overflow-wrap: anywhere; }
 .empty { color: var(--ink-3); font-size: .9rem; padding: 16px 0; }
 
 .sigpad { border: 1px dashed var(--line-2); border-radius: var(--radius); background: var(--surface); touch-action: none; width: 100%; max-width: 420px; height: 160px; display: block; }
